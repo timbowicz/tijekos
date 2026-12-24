@@ -2,7 +2,7 @@ import { letter, letterAlles } from './letters.js';
 import { geluid, geluidAan, zetGeluid } from './geluid.js';
 import { probeer, lees, bewaar } from './slot.js';
 import { bestelAdres } from './instellingen.js';
-import { maakRace } from './race.js';
+import { maakRace } from './race.js?v=2';
 
 const $ = id => document.getElementById(id);
 letterAlles();

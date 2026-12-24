@@ -1,5 +1,5 @@
 // Raket rent, jij springt.
-const plaat = n => { const i = new Image(); i.src = new URL(`../beeld/${n}.webp`, import.meta.url); return i; };
+const plaat = n => { const i = new Image(); i.src = new URL(`../beeld/${n}.webp?v=2`, import.meta.url); return i; };
 const INKT = '#0b1830', H = 400, GROND = 330, DUUR = 24;
 
 export function maakRace(doek, geluid, einde) {
