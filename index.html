@@ -4,17 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TijJeKoS</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #ffd93b; color: #111; font-family: system-ui, sans-serif; }
-  main { margin: 1.5rem; padding: 2rem 2.5rem; background: #fff; border: 5px solid #111; text-align: center; }
-  h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 6rem); line-height: 1; }
-  p { margin: 1rem 0 0; font-size: 1.25rem; }
-</style>
+<meta name="description" content="Maak kennis met Torpedo, een kangoeroe met een kort lontje. Strips, een film, spelletjes en een geheime buidel.">
+<meta property="og:title" content="Torpedo! De strip van Tijn">
+<meta property="og:description" content="Een kangoeroe met een kort lontje. Pas op voor zijn snuit!">
+<meta property="og:image" content="https://tijekos.nl/beeld/deel.jpg">
+<meta property="og:url" content="https://tijekos.nl/">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff2d6">
+<link rel="icon" href="beeld/icoon.png">
+<link rel="preload" as="image" href="beeld/held.webp">
+<link rel="stylesheet" href="stijl.css">
 </head>
 <body>
-<main>
-  <h1>TijJeKoS</h1>
-  <p>Hier komen binnenkort strips.</p>
+<header class="balk"><div>
+  <a class="naam" href="#top">TijJeKoS</a>
+  <nav aria-label="Menu"><a href="#wie">Wie is wie</a><a href="#strip">Strip</a><a href="#film">Film</a><a class="blijf" href="#buidel">Geheime buidel</a><a href="#bestellen">Bestellen</a></nav>
+  <button class="oor" id="geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="golf" d="M16.5 8.5q3 3.5 0 7M19 6q5 6 0 12"/><path class="stil" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
+</div></header>
+<main id="top">
+
+<section class="blad kaft" aria-labelledby="t1">
+  <h1 class="sr" id="t1">Torpedo!</h1>
+  <div class="vak plaat" id="plaat">
+    <img class="kaal" src="beeld/held.webp" width="1254" height="1254" alt="Torpedo rent met een radio door de Australische outback. Raket en Gerrit rennen mee.">
+    <button class="plek" style="left:86%;top:40.5%;width:15%;height:13%" data-zeg="Blijf van mijn snuit af!" data-klap="BOINK!" data-geluid="boing" data-x="60" data-y="35" aria-label="De snuit van Torpedo"></button>
+    <button class="plek" style="left:38.5%;top:65%;width:14%;height:15%" data-zeg="Torpedo is de stomste van het hele land!" data-klap="KRRR!" data-geluid="biep" data-x="42" data-y="57" aria-label="De radio"></button>
+    <button class="plek" style="left:29%;top:45.5%;width:13%;height:13%" data-zeg="Hééé! Mijn appels!" data-klap="HAP!" data-geluid="plop" data-x="33" data-y="39" aria-label="De appel"></button>
+    <button class="plek" style="left:18%;top:73%;width:20%;height:20%" data-zeg="Sneller, pap!" data-klap="ZOEF!" data-geluid="zoef" data-x="30" data-y="62" aria-label="Raket"></button>
+    <button class="plek" style="left:32%;top:92%;width:24%;height:13%" data-zeg="Mag ik op die knop drukken?" data-klap="KLIK?" data-geluid="plop" data-x="42" data-y="84" aria-label="Gerrit"></button>
+    <div class="bord teller" id="teller" aria-live="polite">Tik op de plaat: 0 van 5 grapjes</div>
+  </div>
+  <button class="vak boos" id="boos"><span class="ballon" id="boos-zegt" aria-live="polite">Niet aanraken!</span><img src="beeld/torpedo.webp" width="474" height="495" alt="Torpedo kijkt boos met zijn armen over elkaar"></button>
+  <div class="vak praat">
+    <p>Torpedo is een kangoeroe met een kort lontje. Hij springt, botst en moppert door de outback van Australië. Tijn heeft hem bedacht en getekend.</p>
+    <div class="rij"><a class="knop rood" href="#buidel">Geheime buidel</a><a class="knop licht" href="#film">Kijk de film</a></div>
+  </div>
+</section>
+
+<section class="blad" id="wie" aria-labelledby="t2">
+  <h2 class="klap" id="t2">Wie is wie?</h2>
+  <div class="wie" id="figuren">
+    <button class="vak" style="--k:#05c5fa" data-doe="spring" data-geluid="dunk" data-zeg="Kijk, zo moet je springen!|Dunk!|Grmpf!"><span class="toneel"><img src="beeld/torpedo.webp" alt="" width="474" height="495" loading="lazy"></span><span class="bord" data-letter>Torpedo</span><p>Springkampioen. Let vooral op zijn landingen.</p></button>
+    <button class="vak" style="--k:#fedc0a" data-doe="rond" data-geluid="zoef" data-zeg="Jehaaa!|Rondje om de aarde!|Hihi... leuk hè, pap?"><span class="toneel"><img src="beeld/raket.webp" alt="" width="350" height="393" loading="lazy"></span><span class="bord" data-letter>Raket</span><p>De zoon van Torpedo. Haalt graag zijn vader voor de gek.</p></button>
+    <button class="vak" style="--k:#fea575" data-doe="zucht" data-geluid="zucht" data-zeg="Zucht...|Leuke kerstmuts, Torpedo!|Hij ziet er slecht uit!"><span class="toneel"><img src="beeld/perra.webp" alt="" width="454" height="502" loading="lazy"></span><span class="bord" data-letter>Perra</span><p>Een kangoeroe met een paars shirt en heel veel geduld.</p></button>
+    <button class="vak" style="--k:#72e98f" data-doe="rol" data-geluid="boing" data-zeg="Waar is die rode knop?|Hihi!|Grapje!"><span class="toneel"><img src="beeld/gerrit.webp" alt="" width="462" height="233" loading="lazy"></span><span class="bord" data-letter>Gerrit</span><p>Een gordeldier met een zwak voor rode knoppen en fopwinkels.</p></button>
+    <button class="vak" style="--k:#fbcf02" data-doe="biep" data-geluid="biep" data-zeg="Biep!|Biep! Biep! Biep!|Jodihee!"><span class="toneel"><img src="beeld/tom.webp" alt="" width="354" height="301" loading="lazy"></span><span class="bord" data-letter>Tom</span><p>Een kleine tor die vloeiend bieptaal spreekt.</p></button>
+    <button class="vak" style="--k:#31cdfc" data-doe="boos" data-geluid="fout" data-zeg="Hééé! Mijn appels!|1, 2, 3... ik mis er één!|Wedden om 100 euro?"><span class="toneel"><img src="beeld/bram.webp" alt="" width="472" height="495" loading="lazy"></span><span class="bord" data-letter>Bram</span><p>Een stier die zijn appels telt. Ook als ze ervandoor gaan.</p></button>
+  </div>
+</section>
+
+<section class="band stralen" id="strip" aria-labelledby="t3"><div class="blad schuif-blad">
+  <div class="schuif" id="schuif">
+    <img src="beeld/potlood-boksmachine.webp" alt="De potloodtekening van de strip De boksmachine" width="1000" height="1333" loading="lazy">
+    <img class="kleur" src="beeld/strip-boksmachine.webp" alt="De strip in kleur. Torpedo wil een boksmachine verslaan en krijgt een klap. Dan drukt Gerrit nog een keer op de knop. Boem!" width="960" height="1280" loading="lazy">
+    <div class="greep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Schuif van kleur naar potlood">
+  </div>
+  <div>
+    <h2 class="klap" id="t3">Van potlood naar kleur</h2>
+    <div class="wit-vak"><p>Elke strip begint met een potlood en een zelfgemaakt boekje. Schuif naar links voor de hele strip in kleur. Schuif naar rechts voor de tekening van Tijn.</p><p>Het gaat over Gerrit en een rode knop. Dat loopt natuurlijk verkeerd af.</p></div>
+  </div>
+</div></section>
+
+<section class="blad kijk" id="film" aria-labelledby="t4">
+  <div>
+    <h2 class="klap" id="t4">Nou wordt het spannend!</h2>
+    <p>De strips van Torpedo bewegen ook. Ga zitten, pak een appel (niet van Bram) en kijk hoe het 5000 jaar geleden begon.</p>
+    <p id="film-na" hidden><strong>Wordt vervolgd? Dat vindt Torpedo ook flauw.</strong> De rest van de film kun je bestellen.</p>
+    <a class="knop" href="#bestellen" id="film-knop" hidden>Ik wil de hele film</a>
+  </div>
+  <div class="tv">
+    <div class="scherm"><video id="video" src="film/teaser.mp4" poster="beeld/teaser.webp" preload="none" playsinline></video><button id="speel" aria-label="Speel de film af"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22Z"/></svg></span></button></div>
+    <i class="draai"></i><i class="draai"></i><i class="rooster"></i>
+  </div>
+</section>
+
+<section class="band bruin buidel" id="buidel" aria-labelledby="t5"><div class="blad">
+  <h2 class="klap" id="t5">De geheime buidel</h2>
+  <p class="intro" id="buidel-intro">In Torpedo's buidel zitten strips verstopt. Doe de drie proeven, of vraag Tijn of Jens om het codewoord.</p>
+  <div class="proeven">
+    <article class="vak proef" data-proef="race"><div class="foto"><img src="beeld/race-finish.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Sneller dan een slak?</h3><p>Help Raket naar de finish. Spring over alles wat in de weg zit.</p><button class="knop">Start de race</button></div></article>
+    <article class="vak proef" data-proef="knop"><div class="foto"><img src="beeld/knop.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Blijf van die knop af!</h3><p>Het is een grote rode knop. Je mag er twintig tellen niet op drukken.</p><button class="knop">Dat kan ik wel</button></div></article>
+    <article class="vak proef" data-proef="sfinx"><div class="foto"><img src="beeld/sfinx.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Het raadsel van de sfinx</h3><p>Ze stelt al duizenden jaren dezelfde vraag. Weet jij het?</p><button class="knop">Naar de sfinx</button></div></article>
+  </div>
+  <div class="zak" id="zak">
+    <form id="code"><div><label for="woord">Heb je een codewoord?</label></div><input class="veld" id="woord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="knop rood">Maak open</button></form>
+    <p class="melding" id="code-melding" role="status"></p>
+  </div>
+</div></section>
+
+<section class="band goud" id="bestellen" aria-labelledby="t6"><div class="blad">
+  <h2 class="klap" id="t6">Ik wil meer!</h2>
+  <p class="uitleg">Kies welke strips en films je wilt hebben. Je maakt een bestelbon en geeft die aan Tijn of Jens.</p>
+  <div class="winkel">
+    <div class="kaften" id="kaften"></div>
+    <form class="bon" id="bon"><h3 data-letter>Bestelbon</h3><ul id="regels" aria-live="polite"></ul><p class="naamregel" id="naamregel"></p><label for="voornaam">Je voornaam</label><input class="veld" id="voornaam" maxlength="30" autocomplete="given-name">
+      <div class="rij"><button type="button" class="knop rood" id="bon-deel">Deel de bon</button><button type="button" class="knop licht" id="bon-print">Print de bon</button><a class="knop licht" id="bon-mail" hidden>Mail de bon</a></div>
+      <p class="melding" id="bon-melding" role="status"></p>
+      <small>De bon komt niet vanzelf aan. Print hem of deel hem met Tijn of Jens. Deze site bewaart je naam niet.</small></form>
+  </div>
+</div></section>
 </main>
+<footer class="einde stralen"><img src="beeld/uit.webp" width="960" height="1180" alt="Torpedo zegt: Uit!" loading="lazy"></footer>
+
+<dialog id="d-race" aria-labelledby="dr"><div class="dkop"><h2 id="dr" data-letter>Sneller dan een slak?</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="dlijf"><canvas id="baan" tabindex="0" role="img" aria-label="Racebaan. Druk op spatie om te springen."></canvas><div class="uitslag"><p id="race-tekst" role="status">Tik op het scherm of druk op spatie om te springen. Je mag drie keer botsen.</p><button class="knop rood" id="race-start">Start!</button></div></div></dialog>
+
+<dialog id="d-knop" aria-labelledby="dk"><div class="dkop"><h2 id="dk" data-letter>Blijf van die knop af!</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="dlijf"><div class="knopspel"><div class="vak"><img class="kaal" id="knop-foto" src="beeld/knop.webp" alt=""><span class="ballon" id="gerrit-zegt">Wat een mooie knop...</span></div><div class="vak bak"><div class="klok" id="klok">20</div><button class="rode" id="rode"><span>NIET DRUKKEN</span></button></div></div><div class="uitslag"><p id="knop-tekst" role="status">Raak de knop twintig tellen niet aan. Gerrit gaat proberen je over te halen.</p><button class="knop rood" id="knop-start">Ik ben er klaar voor</button></div></div></dialog>
+
+<dialog id="d-sfinx" aria-labelledby="ds"><div class="dkop"><h2 id="ds" data-letter>Het raadsel van de sfinx</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="dlijf sfinx"><div class="vak"><img class="kaal" id="sfinx-foto" src="beeld/sfinx.webp" alt="De sfinx kijkt streng naar Torpedo"></div><div><blockquote data-letter>Welk dier loopt 's morgens op vier benen, 's middags op twee en 's avonds op drie?</blockquote><form id="raadsel"><label for="antwoord">Jouw antwoord</label><div class="rij"><input class="veld" id="antwoord" autocomplete="off" autocapitalize="none" required><button class="knop rood">Zeg het</button></div></form><p class="melding" id="sfinx-tekst" role="status"></p><button class="knop licht" id="hint">Geef een hint</button></div></div></dialog>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

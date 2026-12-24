@@ -1,1 +1,7 @@
 .DS_Store
+*.zip
+/archief/
+/geheim-bron/
+/geheim.json
+/NEXT.md
+node_modules/
