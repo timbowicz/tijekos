@@ -2,7 +2,7 @@ import { letter, letterAlles } from './letters.js';
 import { geluid, geluidAan, zetGeluid } from './geluid.js';
 import { probeer, lees, bewaar } from './slot.js';
 import { bestelAdres } from './instellingen.js';
-import { maakRace } from './race.js?v=2';
+import { maakRace } from './race.js?v=3';
 
 const $ = id => document.getElementById(id);
 letterAlles();
@@ -156,7 +156,7 @@ $('raadsel').onsubmit = async e => {
 
 // Bestelbon
 const uitgaven = [[1, 'Blunders!', '01'], [5, 'De outback op stelten!', '05'], [6, 'Sneller dan een slak?', '06'], [7, 'Van de woestijn naar de Alpen!', '07']];
-$('kaften').innerHTML = uitgaven.map(([nr, t, f]) => `<fieldset><legend>Nummer ${nr}: ${t}</legend><img src="beeld/kaft-${f}.webp" alt="" width="720" height="720" loading="lazy"><div class="t">${t}</div><div class="keus"><label><input type="checkbox" data-wat="Stripboek" data-nr="${nr}" data-t="${t}"><span>Stripboek</span></label><label><input type="checkbox" data-wat="Film" data-nr="${nr}" data-t="${t}"><span>Film</span></label></div></fieldset>`).join('');
+$('kaften').innerHTML = uitgaven.map(([nr, t, f]) => `<fieldset><legend>Nummer ${nr}: ${t}</legend><img src="beeld/kaft-${f}.webp?v=3" alt="" width="720" height="720" loading="lazy"><div class="t">${t}</div><div class="keus"><label><input type="checkbox" data-wat="Stripboek" data-nr="${nr}" data-t="${t}"><span>Stripboek</span></label><label><input type="checkbox" data-wat="Film" data-nr="${nr}" data-t="${t}"><span>Film</span></label></div></fieldset>`).join('');
 $('kaften').querySelectorAll('.t').forEach(e => letter(e));
 const keuzes = () => [...$('kaften').querySelectorAll(':checked')].map(c => `${c.dataset.wat} ${c.dataset.nr}: ${c.dataset.t}`);
 const bonTekst = () => `Bestelbon Torpedo\n${keuzes().map(k => '- ' + k).join('\n')}\nVoor: ${$('voornaam').value.trim()}\n\ntijekos.nl`;

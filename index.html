@@ -13,12 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff2d6">
 <link rel="icon" href="beeld/icoon.png">
-<link rel="preload" as="image" href="beeld/held.webp">
-<link rel="stylesheet" href="stijl.css">
+<link rel="preload" as="image" href="beeld/held.webp?v=3">
+<link rel="stylesheet" href="stijl.css?v=3">
 </head>
 <body>
 <header class="balk"><div>
-  <a class="naam" href="#top">TijJeKoS</a>
+  <a class="naam" href="#top"><img src="beeld/logo.webp" width="640" height="368" alt="TijJeKoS"></a>
   <nav aria-label="Menu"><a href="#wie">Wie is wie</a><a href="#strip">Strip</a><a href="#film">Film</a><a class="blijf" href="#buidel">Geheime buidel</a><a href="#bestellen">Bestellen</a></nav>
   <button class="oor" id="geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="golf" d="M16.5 8.5q3 3.5 0 7M19 6q5 6 0 12"/><path class="stil" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
 </div></header>
@@ -27,7 +27,7 @@
 <section class="blad kaft" aria-labelledby="t1">
   <h1 class="sr" id="t1">Torpedo!</h1>
   <div class="vak plaat" id="plaat">
-    <img class="kaal" src="beeld/held.webp" width="1254" height="1254" alt="Torpedo rent met een radio door de Australische outback. Raket en Gerrit rennen mee.">
+    <img class="kaal" src="beeld/held.webp?v=3" width="1254" height="1254" alt="Torpedo rent met een radio door de Australische outback. Raket en Gerrit rennen mee.">
     <button class="plek" style="left:86%;top:40.5%;width:15%;height:13%" data-zeg="Blijf van mijn snuit af!" data-klap="BOINK!" data-geluid="boing" data-x="60" data-y="35" aria-label="De snuit van Torpedo"></button>
     <button class="plek" style="left:38.5%;top:65%;width:14%;height:15%" data-zeg="Torpedo is de stomste van het hele land!" data-klap="KRRR!" data-geluid="biep" data-x="42" data-y="57" aria-label="De radio"></button>
     <button class="plek" style="left:29%;top:45.5%;width:13%;height:13%" data-zeg="Hééé! Mijn appels!" data-klap="HAP!" data-geluid="plop" data-x="33" data-y="39" aria-label="De appel"></button>
@@ -46,7 +46,7 @@
   <h2 class="klap" id="t2">Wie is wie?</h2>
   <div class="wie" id="figuren">
     <button class="vak" style="--k:#05c5fa" data-doe="spring" data-geluid="dunk" data-zeg="Kijk, zo moet je springen!|Dunk!|Grmpf!"><span class="toneel"><img src="beeld/torpedo.webp?v=2" alt="" width="474" height="495" loading="lazy"></span><span class="bord" data-letter>Torpedo</span><p>Springkampioen. Let vooral op zijn landingen.</p></button>
-    <button class="vak" style="--k:#fedc0a" data-doe="rond" data-geluid="zoef" data-zeg="Jehaaa!|Rondje om de aarde!|Hihi... leuk hè, pap?"><span class="toneel"><img src="beeld/raket.webp?v=2" alt="" width="613" height="700" loading="lazy"></span><span class="bord" data-letter>Raket</span><p>De zoon van Torpedo. Haalt graag zijn vader voor de gek.</p></button>
+    <button class="vak" style="--k:#fedc0a" data-doe="rond" data-geluid="zoef" data-zeg="Jehaaa!|Rondje om de aarde!|Hihi... leuk hè, pap?"><span class="toneel"><img src="beeld/raket.webp?v=3" alt="" width="640" height="700" loading="lazy"></span><span class="bord" data-letter>Raket</span><p>De zoon van Torpedo. Haalt graag zijn vader voor de gek.</p></button>
     <button class="vak" style="--k:#fea575" data-doe="zucht" data-geluid="zucht" data-zeg="Zucht...|Leuke kerstmuts, Torpedo!|Hij ziet er slecht uit!"><span class="toneel"><img src="beeld/perra.webp?v=2" alt="" width="454" height="502" loading="lazy"></span><span class="bord" data-letter>Perra</span><p>Een kangoeroe met een paars shirt en heel veel geduld.</p></button>
     <button class="vak" style="--k:#72e98f" data-doe="rol" data-geluid="boing" data-zeg="Waar is die rode knop?|Hihi!|Grapje!"><span class="toneel"><img src="beeld/gerrit.webp?v=2" alt="" width="462" height="233" loading="lazy"></span><span class="bord" data-letter>Gerrit</span><p>Een gordeldier met een zwak voor rode knoppen en fopwinkels.</p></button>
     <button class="vak" style="--k:#fbcf02" data-doe="biep" data-geluid="biep" data-zeg="Biep!|Biep! Biep! Biep!|Jodihee!"><span class="toneel"><img src="beeld/tom.webp?v=2" alt="" width="354" height="301" loading="lazy"></span><span class="bord" data-letter>Tom</span><p>Een kleine tor die vloeiend bieptaal spreekt.</p></button>
@@ -116,6 +116,6 @@
 
 <dialog id="d-sfinx" aria-labelledby="ds"><div class="dkop"><h2 id="ds" data-letter>Het raadsel van de sfinx</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="dlijf sfinx"><div class="vak"><img class="kaal" id="sfinx-foto" src="beeld/sfinx.webp" alt="De sfinx kijkt streng naar Torpedo"></div><div><blockquote data-letter>Welk dier loopt 's morgens op vier benen, 's middags op twee en 's avonds op drie?</blockquote><form id="raadsel"><label for="antwoord">Jouw antwoord</label><div class="rij"><input class="veld" id="antwoord" autocomplete="off" autocapitalize="none" required><button class="knop rood">Zeg het</button></div></form><p class="melding" id="sfinx-tekst" role="status"></p><button class="knop licht" id="hint">Geef een hint</button></div></div></dialog>
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>
