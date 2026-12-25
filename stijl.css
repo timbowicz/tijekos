@@ -121,7 +121,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 /* 5. Buidel */
 .buidel .klap{margin-bottom:.35em}
-.buidel .intro{color:#fff;font-size:20px;font-weight:600;background:#7a3512;border:var(--lijn);padding:12px 18px;display:inline-block;max-width:36em}
+.buidel .intro{color:#fff;font-size:20px;font-weight:600;background:#7a3512;border:var(--lijn);padding:12px 18px;display:block;max-width:none}
 .proeven{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--goot);margin:18px 0 0}
 .proef{display:flex;flex-direction:column}
 .proef .foto{aspect-ratio:1.25;border-bottom:var(--lijn);overflow:hidden;background:var(--blauw);position:relative}
