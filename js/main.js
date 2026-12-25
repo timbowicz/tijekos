@@ -86,7 +86,7 @@ function toonStand() {
   }
   const open = s.sleutels?.code || (klaar.length === 3 && s.sleutels?.spel);
   if (open && !$('open-buidel')) {
-    $('zak').insertAdjacentHTML('afterbegin', '<div id="open-buidel" class="open-zak"><p class="melding" style="margin:0 auto 14px;font-size:22px">De buidel is open!</p><a class="knop rood" href="buidel/">Kruip erin</a></div>');
+    $('zak').insertAdjacentHTML('afterbegin', '<div id="open-buidel" class="open-zak"><p class="melding" style="margin:0 auto 14px;font-size:22px">De buidel is open!</p><a class="knop rood" href="../buidel/">Kruip erin</a></div>');
     $('code').hidden = !!s.sleutels?.code;
     if (!s.sleutels?.code) $('code').style.marginTop = '30px';
   } else if (!open && klaar.length) $('buidel-intro').textContent = klaar.length === 2 ? 'Nog één proef en de buidel gaat open!' : 'Goed bezig! Nog twee proeven te gaan.';
@@ -101,7 +101,7 @@ $('code').onsubmit = async e => {
   knop.disabled = true; m.textContent = 'Even voelen in de buidel...';
   try {
     const r = await probeer($('woord').value);
-    if (r?.code) { bewaar({ sleutels: r }); m.textContent = 'Het klopt! De buidel gaat open.'; geluid.goed(); pok('JAHOE!', innerWidth / 2, innerHeight / 2); setTimeout(() => location.href = 'buidel/', 900); }
+    if (r?.code) { bewaar({ sleutels: r }); m.textContent = 'Het klopt! De buidel gaat open.'; geluid.goed(); pok('JAHOE!', innerWidth / 2, innerHeight / 2); setTimeout(() => location.href = '../buidel/', 900); }
     else { m.textContent = r ? 'Leuk geprobeerd! Dat is een antwoord voor de sfinx.' : 'Grmpf. Dat is het codewoord niet.'; geluid.fout(); }
   } catch { m.textContent = 'De buidel zit klem. Heb je internet? Probeer het nog eens.'; }
   knop.disabled = false;
@@ -121,7 +121,7 @@ const lokken = [[20, 'Wat een mooie knop...'], [17, 'Eén keertje maar?'], [14, 
 let tikker, over = 0;
 function stopKnop() { clearInterval(tikker); tikker = null; $('rode').style.translate = ''; }
 $('knop-start').onclick = () => {
-  stopKnop(); over = 20; $('klok').textContent = over; $('knop-start').hidden = true; $('knop-foto').src = 'beeld/knop.webp';
+  stopKnop(); over = 20; $('klok').textContent = over; $('knop-start').hidden = true; $('knop-foto').src = '../beeld/knop.webp';
   $('knop-tekst').textContent = 'Handen thuis!'; zeg($('gerrit-zegt'), lokken[0][1]);
   tikker = setInterval(() => {
     over--; $('klok').textContent = over;
@@ -132,7 +132,7 @@ $('knop-start').onclick = () => {
 };
 $('rode').onclick = () => {
   const liep = !!tikker; stopKnop(); geluid.boem(); pok('BOEM!', ...midden($('rode')));
-  $('knop-foto').src = 'beeld/knop-boem.webp'; zeg($('gerrit-zegt'), 'Hihi!');
+  $('knop-foto').src = '../beeld/knop-boem.webp'; zeg($('gerrit-zegt'), 'Hihi!');
   $('knop-tekst').textContent = liep ? 'Je drukte! Torpedo is niet blij. Begin opnieuw.' : 'We waren nog niet eens begonnen!';
   $('knop-start').hidden = false; $('knop-start').textContent = 'Opnieuw';
 };
@@ -148,7 +148,7 @@ $('raadsel').onsubmit = async e => {
   knop.disabled = true; m.textContent = 'De sfinx denkt na...';
   try {
     const r = await probeer($('antwoord').value);
-    if (r) { bewaar({ sleutels: { ...lees().sleutels, ...r } }); $('sfinx-foto').src = 'beeld/sfinx-goed.webp'; m.textContent = 'Klopt! De sfinx is er stil van. Proef gehaald!'; gehaald('sfinx'); vier('d-sfinx'); }
+    if (r) { bewaar({ sleutels: { ...lees().sleutels, ...r } }); $('sfinx-foto').src = '../beeld/sfinx-goed.webp'; m.textContent = 'Klopt! De sfinx is er stil van. Proef gehaald!'; gehaald('sfinx'); vier('d-sfinx'); }
     else { m.textContent = 'Nee. De sfinx heeft de tijd, denk nog even na.'; geluid.fout(); }
   } catch { m.textContent = 'De sfinx hoort je niet. Heb je internet? Probeer het nog eens.'; }
   knop.disabled = false;
@@ -156,7 +156,7 @@ $('raadsel').onsubmit = async e => {
 
 // Bestelbon
 const uitgaven = [[1, 'Blunders!', '01'], [5, 'De outback op stelten!', '05'], [6, 'Sneller dan een slak?', '06'], [7, 'Van de woestijn naar de Alpen!', '07']];
-$('kaften').innerHTML = uitgaven.map(([nr, t, f]) => `<fieldset><legend>Nummer ${nr}: ${t}</legend><img src="beeld/kaft-${f}.webp?v=3" alt="" width="720" height="720" loading="lazy"><div class="t">${t}</div><div class="keus"><label><input type="checkbox" data-wat="Stripboek" data-nr="${nr}" data-t="${t}"><span>Stripboek</span></label><label><input type="checkbox" data-wat="Film" data-nr="${nr}" data-t="${t}"><span>Film</span></label></div></fieldset>`).join('');
+$('kaften').innerHTML = uitgaven.map(([nr, t, f]) => `<fieldset><legend>Nummer ${nr}: ${t}</legend><img src="../beeld/kaft-${f}.webp?v=3" alt="" width="720" height="720" loading="lazy"><div class="t">${t}</div><div class="keus"><label><input type="checkbox" data-wat="Stripboek" data-nr="${nr}" data-t="${t}"><span>Stripboek</span></label><label><input type="checkbox" data-wat="Film" data-nr="${nr}" data-t="${t}"><span>Film</span></label></div></fieldset>`).join('');
 $('kaften').querySelectorAll('.t').forEach(e => letter(e));
 const keuzes = () => [...$('kaften').querySelectorAll(':checked')].map(c => `${c.dataset.wat} ${c.dataset.nr}: ${c.dataset.t}`);
 const bonTekst = () => `Bestelbon Torpedo\n${keuzes().map(k => '- ' + k).join('\n')}\nVoor: ${$('voornaam').value.trim()}\n\ntijekos.nl`;
