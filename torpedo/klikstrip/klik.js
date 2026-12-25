@@ -8,6 +8,7 @@ for (const n of ['knop', 'pok', 'vlieg', 'tippel', 'bibber', 'boem', 'lach', 'vo
 $('geluid').setAttribute('aria-pressed', geluidAan());
 $('geluid').onclick = () => { zetGeluid(!geluidAan()); $('geluid').setAttribute('aria-pressed', geluidAan()); geluid.plop(); };
 
+let vanzelf; // na een seconde gaat de strip vanzelf verder, tikken mag ook
 let nu = 0, stand = 'wacht', gehad = 0, eind = false, ronde = 0, lopend = [];
 const wacht = ms => new Promise(r => setTimeout(r, ms));
 const an = (el, beelden, ms, extra = {}) => { const a = el.animate(beelden, { duration: rustig ? 1 : ms, fill: 'both', easing: 'ease-out', ...extra, ...(rustig ? { iterations: 1, delay: 0 } : {}) }); lopend.push(a); return a.finished.catch(() => {}); };
@@ -74,15 +75,17 @@ function naar(n) {
 }
 function heleBlad() { stand = 'eind'; eind = true; document.body.classList.add('eind'); vakjes.forEach(v => v.classList.remove('wacht')); door.textContent = 'Nog een keer'; $('meer').hidden = false; camera(null); $('verslag').textContent = 'De strip is af. Tik op een vakje om het nog eens te zien.'; }
 async function tik() {
+  clearTimeout(vanzelf);
   if (stand === 'bezig') return;
   if (stand === 'wacht') {
     const r = ronde; stand = 'bezig'; vakjes[nu].classList.remove('wacht'); door.disabled = true;
     await spel[nu].speel(); if (r !== ronde) return;
     gehad = Math.max(gehad, nu + 1); $('bolletjes').querySelectorAll('i').forEach((b, i) => b.classList.toggle('aan', i < gehad));
     $('verslag').textContent = `Vakje ${nu + 1} is open.`; door.disabled = false; stand = 'klaar'; door.textContent = eind || nu === 3 ? 'Hele strip' : 'Volgend vakje';
+    vanzelf = setTimeout(tik, nu === 3 ? 1800 : 1000);
   } else if (stand === 'klaar') { if (eind || nu === 3) { const eerst = !eind; heleBlad(); if (eerst) setTimeout(geluid.goed, 600); } else { geluid.zoef(); naar(nu + 1); } }
 }
-function opnieuw() { ronde++; eind = false; gehad = 0; $('bolletjes').querySelectorAll('i').forEach(b => b.classList.remove('aan')); vakjes.forEach(v => v.classList.remove('open')); naar(0); }
+function opnieuw() { clearTimeout(vanzelf); ronde++; eind = false; gehad = 0; $('bolletjes').querySelectorAll('i').forEach(b => b.classList.remove('aan')); vakjes.forEach(v => v.classList.remove('open')); naar(0); }
 door.onclick = () => stand === 'eind' ? opnieuw() : tik();
 toneel.onclick = e => { if (stand !== 'eind') return tik(); const n = vakjes.findIndex(v => v.contains(e.target)); if (n >= 0) { geluid.plop(); naar(n); } };
 const hermeet = () => { blad.style.transition = 'none'; camera(stand === 'eind' ? null : nu); void blad.offsetWidth; blad.style.transition = ''; };
