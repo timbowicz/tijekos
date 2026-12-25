@@ -6,23 +6,28 @@
 <meta name="robots" content="noindex">
 <title>De geheime buidel</title>
 <link rel="icon" href="../beeld/icoon-tjk.png">
-<link rel="stylesheet" href="../stijl.css?v=8">
+<link rel="stylesheet" href="../stijl.css?v=9">
 </head>
 <body class="bruin">
 <header class="balk"><div><a class="naam" href="../"><img src="../beeld/tijjekos-klein.webp" width="480" height="261" alt="TijJeKoS"></a><nav aria-label="Menu"><a class="blijf" href="../torpedo/#buidel">Uit de buidel klimmen</a></nav></div></header>
 <main class="blad">
-  <h1 class="klap">De geheime buidel</h1>
+  <h1 class="klap" id="kop">De geheime buidel</h1>
   <div id="dicht" class="wit-vak" hidden><p>Deze buidel zit nog dicht. Speel eerst alle 3 de spelletjes uit, of vraag Tijn of Jens om de codezin.</p><a class="knop rood" href="../torpedo/#buidel">Naar de spelletjes</a></div>
-  <section id="lezer" class="lezer" hidden aria-label="Stripboek">
-    <div class="rij" id="kies" hidden><button class="knop" data-boek="code">Torpedo nummer 1</button><button class="knop licht" data-boek="spel">Losse strips</button></div>
-    <h2><span class="bord" id="titel"></span></h2>
-    <div class="nav"><button class="knop" id="terug">Vorige</button><output id="telt"></output><button class="knop" id="verder">Volgende</button></div>
-    <div class="pagina" id="pagina"><p class="laadt" role="status">Even graven in de buidel...</p></div>
+  <section id="keuze" class="keuze" hidden aria-label="Kies een strip of een film">
+    <a class="vak" href="#strips"><span class="foto"><img src="../beeld/kaft-01.webp?v=3" alt="" width="720" height="720"></span><span class="in"><b data-letter>Strips</b><span id="strip-uitleg">Blader door de strips</span></span></a>
+    <a class="vak" href="#film" id="kies-film"><span class="foto"><img src="../beeld/teaser.webp" alt=""><i class="speel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22Z"/></svg></i></span><span class="in"><b data-letter>Film</b><span id="film-uitleg">Kijk de film</span></span></a>
+  </section>
+  <section id="lezer" class="lezer" hidden aria-label="Lezen en kijken">
+    <nav class="wissel" aria-label="Strips of film"><a class="knop" href="#strips">Strips</a><a class="knop" href="#film">Film</a></nav>
+    <button class="knop" id="terug">Vorige</button>
+    <div class="pagina" id="pagina"></div>
+    <button class="knop" id="verder">Volgende</button>
+    <output id="telt" aria-live="polite"></output>
   </section>
   <section id="dieper" class="zak" style="margin-top:80px" hidden><form id="code"><div><label for="woord">Dieper in de buidel zit heel nummer 1. Weet je de codezin?</label></div><input class="veld" id="woord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="knop rood">Maak open</button></form><p class="melding" id="code-melding" role="status"></p></section>
   <p style="margin:56px auto 0;text-align:center"><a class="knop" href="../torpedo/#bestellen">Ik wil nog meer Torpedo</a></p>
   <div class="wis" id="wis" hidden><button class="knop licht" id="wis-vraag">Opnieuw beginnen</button><div id="wis-zeker" hidden><p>Zeker weten? Je vinkjes en de codezin worden gewist en de buidel gaat weer dicht.</p><div class="rij"><button class="knop rood" id="wis-ja">Ja, wis alles</button><button class="knop licht" id="wis-nee">Nee, toch niet</button></div></div></div>
 </main>
-<script type="module" src="../js/buidel.js?v=6"></script>
+<script type="module" src="../js/buidel.js?v=7"></script>
 </body>
 </html>

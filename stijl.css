@@ -198,31 +198,45 @@ dialog::backdrop{background:#0b1830d9}
 .einde p{margin:16px auto 0;max-width:none}
 
 /* Lezen in de buidel */
-.lezer{display:grid;gap:14px;justify-items:center}
-.lezer .pagina{border:var(--lijn);box-shadow:8px 10px 0 var(--inkt);background:var(--papier);aspect-ratio:3/4;height:min(82dvh,1100px);max-width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
-.lezer .pagina:has(video){aspect-ratio:4/5}
+.keuze{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);max-width:820px;margin:8px auto 0}
+.keuze a{display:block;text-decoration:none;text-align:center;box-shadow:6px 8px 0 var(--inkt);transition:transform .26s var(--veer),box-shadow .26s var(--veer)}
+.keuze a:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 14px 0 var(--inkt)}
+.keuze a:active{transform:translate(5px,7px);box-shadow:0 0 0 var(--inkt);transition-duration:.05s}
+.keuze .foto{display:block;position:relative;aspect-ratio:1;border-bottom:var(--lijn);overflow:hidden}
+.keuze img{width:100%;height:100%;object-fit:cover}
+.keuze .speel{position:absolute;inset:0;margin:auto;width:32%;height:32%;border-radius:50%;background:var(--goud);border:var(--lijn);box-shadow:4px 5px 0 var(--inkt);display:grid;place-items:center}
+.keuze .speel svg{width:46%;margin-left:12%;fill:var(--inkt)}
+.keuze .in{display:block;padding:12px 10px 18px;font-weight:600;line-height:1.35}
+.keuze b{display:block;font-size:clamp(28px,5vw,44px);line-height:1.35}
+.keuze .slot .foto img{filter:grayscale(.85)}.keuze .slot .speel{background:var(--wit)}
+.leest .balk .naam img{height:60px;margin-bottom:-10px}
+body.leest .blad{padding-top:12px}
+.lezer{--hoog:calc(100dvh - 212px);display:grid;grid-template-columns:1fr auto 1fr;gap:12px 22px;align-items:center;justify-items:center}
+.lezer .wissel{grid-column:1/-1;display:flex;gap:14px}.lezer .wissel .knop{min-height:46px;padding:6px 26px}
+.lezer #terug{justify-self:end}.lezer #verder{justify-self:start}
+.lezer .pagina{border:var(--lijn);box-shadow:6px 8px 0 var(--inkt);background:var(--papier);width:calc(var(--hoog)*.75);aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden;perspective:1800px;touch-action:pan-y pinch-zoom}
+.lezer[data-wat=film] .pagina{width:calc(var(--hoog)*.8);aspect-ratio:4/5;grid-column:2}
+.lezer[data-wat=film] :is(#terug,#verder,#telt){display:none}
 .lezer .pagina>*{grid-area:1/1}
 .lezer .pagina img,.lezer .pagina video{width:100%;height:100%;object-fit:contain}
-.lezer .pagina img.in{animation:blader .28s var(--uit)}
-@keyframes blader{from{transform:translateX(calc(var(--r,1)*36px)) rotate(calc(var(--r,1)*1deg));opacity:.2}}
-.lezer .nav{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
-.lezer .nav output{min-width:4.6em;text-align:center;font-weight:700}
-.lezer h2{font-size:clamp(22px,3vw,32px);line-height:1.3;text-align:center}
+.lezer .pagina img{cursor:pointer;background:var(--papier);transform-origin:0 50%;-webkit-user-select:none;user-select:none}
+.lezer .om{z-index:2;animation:om .42s ease-in forwards}.lezer .terug{z-index:2;animation:om .42s ease-in reverse both}
+@keyframes om{to{transform:rotateY(-92deg);filter:brightness(.6)}}
+.lezer output{white-space:nowrap;grid-column:1/-1;font-weight:700}
 .laadt{font-weight:700;padding:20px;text-align:center}
 
 .pok{position:fixed;z-index:60;pointer-events:none;font:700 clamp(40px,8vw,84px)/1 Poppins,sans-serif;color:var(--goud);-webkit-text-stroke:.13em var(--inkt);paint-order:stroke fill;text-shadow:.05em .08em 0 var(--rood);translate:-50% -50%;animation:pok .9s var(--uit) forwards}
 @keyframes pok{0%{transform:scale(.2) rotate(-20deg);opacity:0}25%{transform:scale(1.15) rotate(-6deg);opacity:1}70%{transform:rotate(-6deg);opacity:1}100%{transform:translateY(-30px) rotate(-6deg);opacity:0}}
 
 @media(max-width:900px){.balk nav a:not(.blijf){display:none}.kijk,.winkel,.schuif-blad{grid-template-columns:minmax(0,1fr)}.bon{position:static}.proeven{grid-template-columns:minmax(0,1fr)}.proef{flex-direction:row}.proef .foto{width:42%;aspect-ratio:auto;border-bottom:0;border-right:var(--lijn);flex:none}.proef p{margin:0}}
-@media(max-width:700px){body{font-size:17px}:root{--goot:10px}.kaft{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.plaat{grid-row:auto}.boos{grid-row:3}.wie{grid-template-columns:repeat(2,minmax(0,1fr))}.wie p{font-size:15px;padding:12px 10px 16px}.wie .ballon{padding:.45em .8em}.plaat .ballon{font-size:16px}.teller{font-size:14px;right:8px;bottom:8px}.knopspel{grid-template-columns:minmax(0,1fr)}.knopspel .vak:first-child{aspect-ratio:1.5}.knopspel .bak{aspect-ratio:auto;padding:22px 16px 40px}.sfinx{grid-template-columns:minmax(0,1fr)}.sfinx .vak{aspect-ratio:1.6}.dlijf{padding:14px}.keus{grid-template-columns:1fr;padding:8px 10px 12px;gap:8px}.kaften .t{padding:10px 10px 2px}.proef .foto{width:36%}.proef .in{padding:14px}.lezer .pagina{height:auto;width:100%}}
+@media(max-width:700px){body{font-size:17px}:root{--goot:10px}.kaft{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.plaat{grid-row:auto}.boos{grid-row:3}.wie{grid-template-columns:repeat(2,minmax(0,1fr))}.wie p{font-size:15px;padding:12px 10px 16px}.wie .ballon{padding:.45em .8em}.plaat .ballon{font-size:16px}.teller{font-size:14px;right:8px;bottom:8px}.knopspel{grid-template-columns:minmax(0,1fr)}.knopspel .vak:first-child{aspect-ratio:1.5}.knopspel .bak{aspect-ratio:auto;padding:22px 16px 40px}.sfinx{grid-template-columns:minmax(0,1fr)}.sfinx .vak{aspect-ratio:1.6}.dlijf{padding:14px}.keus{grid-template-columns:1fr;padding:8px 10px 12px;gap:8px}.kaften .t{padding:10px 10px 2px}.proef .foto{width:36%}.proef .in{padding:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.pok{animation:none!important}}
 @media print{body{background:#fff}body>*:not(main),main>*:not(#bestellen),.kaften,.bon button,.bon small,.bon a,.bon label,.bon input,#bestellen h2,#bestellen .uitleg{display:none!important}.band{border:0;background:none}.bon{box-shadow:none;position:static}.bon .naamregel{display:block}.winkel{display:block}}
 .sfinx label{display:block;margin-bottom:8px}.sfinx .rij{flex-wrap:nowrap}.sfinx .veld{min-width:0;flex:1}.sfinx .rij .knop{flex:none}
 body.bruin h1.klap{font-size:clamp(28px,3.6vw,44px);text-align:center;transform-origin:50% 50%;margin-inline:0}
 body.bruin .blad{padding-top:24px}
-@media(max-width:700px){.lezer .nav{flex-wrap:nowrap;gap:8px}.lezer .nav .knop{padding:10px 16px}.lezer .nav output{min-width:4.2em}}
+
 @media print{.bon .melding{display:none!important}}
-#kies{justify-content:center}
 @media(max-width:480px){.balk>div{gap:6px 12px}.balk .naam img{height:72px;margin-bottom:-18px}}
 @media(min-width:350px){.balk nav a{white-space:nowrap}}
 @media(max-width:700px){.knopspel .bak{padding:12px 16px 30px;gap:12px}.klok{font-size:46px}}
@@ -232,3 +246,4 @@ body.bruin .blad{padding-top:24px}
 .stand i.aan{background:#17803a;transform:scale(1.12)}
 .zak form p{margin:6px auto 4px;font-size:17px;font-weight:600}
 .zak form>div{flex:0 0 100%}
+@media(max-width:800px){.lezer{--hoog:min(calc(100dvh - 232px),calc((100vw - 38px)/.75));gap:10px}.lezer[data-wat=film]{--hoog:min(calc(100dvh - 172px),calc((100vw - 38px)/.8))}.lezer .pagina,.lezer[data-wat=film] .pagina{grid-column:1/-1}.lezer #terug{grid-row:3;grid-column:1;justify-self:start}.lezer output{grid-row:3;grid-column:2}.lezer #verder{grid-row:3;grid-column:3;justify-self:end}.lezer>.knop{padding:8px 16px;min-height:50px}}
