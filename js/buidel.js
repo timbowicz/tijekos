@@ -1,5 +1,6 @@
 import { letter } from './letters.js';
 import { geluid } from './geluid.js';
+import { maakWis } from './wis.js';
 import { probeer, lees, bewaar, inhoud, plaatje } from './slot.js';
 const $ = id => document.getElementById(id);
 let boek, sleutel, lijst = [], i = 0, beurt = 0;
@@ -48,5 +49,6 @@ $('code').onsubmit = async e => {
   } catch { m.textContent = 'De buidel zit klem. Heb je internet? Probeer het nog eens.'; }
   k.disabled = false;
 };
+maakWis(() => { location.href = '../torpedo/#buidel'; });
 const s = lees(), mag = s.sleutels?.code ? 'code' : s.sleutels?.spel && ['race', 'knop', 'sfinx'].every(n => s.proef?.[n]) ? 'spel' : null;
 if (mag) start(mag); else $('dicht').hidden = false;

@@ -2,6 +2,7 @@ import { letter, letterAlles } from './letters.js';
 import { geluid, geluidAan, zetGeluid } from './geluid.js';
 import { probeer, lees, bewaar } from './slot.js';
 import { bestelAdres } from './instellingen.js';
+import { maakWis, toonWis } from './wis.js';
 import { maakRace } from './race.js?v=3';
 
 const $ = id => document.getElementById(id);
@@ -81,8 +82,9 @@ function gehaald(naam) { const s = lees(); bewaar({ proef: { ...s.proef, [naam]:
 function toonStand() {
   const s = lees(), klaar = PROEVEN.filter(n => s.proef?.[n]);
   for (const n of klaar) {
-    const foto = document.querySelector(`[data-proef=${n}] .foto`);
-    if (!foto.querySelector('.stempel')) foto.insertAdjacentHTML('beforeend', '<span class="stempel">✓ Gelukt</span>');
+    const kaart = document.querySelector(`[data-proef=${n}]`), foto = kaart.querySelector('.foto');
+    kaart.classList.add('gehaald'); kaart.querySelector('.knop').textContent = 'Nog een keer';
+    if (!foto.querySelector('.stempel')) foto.insertAdjacentHTML('beforeend', '<span class="stempel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l11 14 17-6 3 18 17 4-7 17 9 15-17 7-1 18-18-3-12 13-13-12-18 4-2-18-17-6 8-16L2 34l17-5 3-18 17 5Z"/><path class="vink" d="M29 51l15 16 29-34"/></svg><b>Gehaald!</b></span>');
   }
   const open = s.sleutels?.code || (klaar.length === 3 && s.sleutels?.spel);
   if (open && !$('open-buidel')) {
@@ -91,9 +93,11 @@ function toonStand() {
     if (!s.sleutels?.code) $('code').style.marginTop = '30px';
   }
   $('stand').querySelectorAll('i').forEach((ster, n) => ster.classList.toggle('aan', n < klaar.length));
-  $('stand-tekst').textContent = klaar.length === 3 ? 'Alle 3 de spelletjes gehaald!' : `${klaar.length} van de 3 spelletjes gehaald${['', ', nog twee!', ', nog eentje!'][klaar.length]}`;
+  toonWis();
+  $('stand-tekst').textContent = s.sleutels?.code && klaar.length < 3 ? 'De buidel is open met de codezin!' : klaar.length === 3 ? 'Alle 3 de spelletjes gehaald!' : `${klaar.length} van de 3 spelletjes gehaald${['', ', nog twee!', ', nog eentje!'][klaar.length]}`;
 }
 toonStand();
+maakWis(() => location.reload());
 const naarBuidel = () => PROEVEN.every(n => lees().proef?.[n]);
 function vier(d) { geluid.goed(); if (naarBuidel()) setTimeout(() => { $(d).close(); $('zak').scrollIntoView({ block: 'center' }); }, 2200); }
 

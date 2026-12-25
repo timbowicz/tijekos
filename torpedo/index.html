@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#fff2d6">
 <link rel="icon" href="../beeld/icoon-tjk.png">
 <link rel="preload" as="image" href="../beeld/held.webp?v=3">
-<link rel="stylesheet" href="../stijl.css?v=6">
+<link rel="stylesheet" href="../stijl.css?v=7">
 </head>
 <body>
 <header class="balk"><div>
@@ -92,6 +92,7 @@
   <div class="zak" id="zak">
     <form id="code"><div><label for="woord">Of weet je de geheime codezin?</label><p>Dan gaat de buidel meteen open, met heel nummer 1 erbij. Vraag Tijn of Jens om de codezin.</p></div><input class="veld" id="woord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="knop rood">Maak open</button></form>
     <p class="melding" id="code-melding" role="status"></p>
+    <div class="wis" id="wis" hidden><button class="knop licht" id="wis-vraag">Opnieuw beginnen</button><div id="wis-zeker" hidden><p>Zeker weten? Je vinkjes en de codezin worden gewist en de buidel gaat weer dicht.</p><div class="rij"><button class="knop rood" id="wis-ja">Ja, wis alles</button><button class="knop licht" id="wis-nee">Nee, toch niet</button></div></div></div>
   </div>
 </div></section>
 
@@ -117,6 +118,6 @@
 
 <dialog id="d-sfinx" aria-labelledby="ds"><div class="dkop"><h2 id="ds" data-letter>Het raadsel van de sfinx</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="dlijf sfinx"><div class="vak"><img class="kaal" id="sfinx-foto" src="../beeld/sfinx.webp" alt="De sfinx kijkt streng naar Torpedo"></div><div><blockquote data-letter>Welk dier loopt 's morgens op vier benen, 's middags op twee en 's avonds op drie?</blockquote><form id="raadsel"><label for="antwoord">Jouw antwoord</label><div class="rij"><input class="veld" id="antwoord" autocomplete="off" autocapitalize="none" required><button class="knop rood">Zeg het</button></div></form><p class="melding" id="sfinx-tekst" role="status"></p><button class="knop licht" id="hint">Geef een hint</button></div></div></dialog>
-<script type="module" src="../js/main.js?v=5"></script>
+<script type="module" src="../js/main.js?v=6"></script>
 </body>
 </html>
