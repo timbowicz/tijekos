@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klikstrip: De boksmachine | TijJeKoS</title>
+<link rel="icon" href="../../beeld/icoon-tjk.png">
+<link rel="stylesheet" href="../../stijl.css?v=9">
+<link rel="stylesheet" href="klik.css">
+</head>
+<body class="leest">
+<header class="balk"><div><a class="naam" href="../"><img src="../../beeld/tijjekos-klein.webp" width="480" height="261" alt="TijJeKoS"></a><nav aria-label="Menu"><a class="blijf" href="../">Terug naar Torpedo</a></nav><button class="oor" id="geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="golf" d="M16.5 8.5q3 3.5 0 7M19 6q5 6 0 12"/><path class="stil" d="M17 9.5l5 5m0-5l-5 5"/></svg></button></div></header>
+<main id="toneel">
+  <div id="blad">
+    <div class="titel"><h1 class="klap">Torpedo!</h1><h2 data-letter>De boksmachine</h2></div>
+    <section class="pv" style="left:28px;top:115px" aria-label="Vakje 1">
+      <div class="kop"></div>
+      <div class="beeld"><img src="../../beeld/klik/bg1.webp" alt=""><img class="t" src="../../beeld/klik/t1.webp" alt="Torpedo drukt op de rode knop van een boksmachine"></div>
+      <div class="ballon praat1" data-letter>Ha! Die kan ik wel aan!</div>
+      <i class="hint" style="left:67.5%;top:78%"></i>
+    </section>
+    <section class="pv" style="left:494px;top:115px" aria-label="Vakje 2">
+      <div class="kop"></div>
+      <div class="beeld"><img src="../../beeld/klik/bg2.webp" alt=""><i class="straal"></i><img class="t0" src="../../beeld/klik/t1.webp" alt=""><img class="t" src="../../beeld/klik/t2.webp" alt="Een grote bokshandschoen slaat Torpedo de lucht in"><img class="g" src="../../beeld/klik/g2.webp" alt=""></div>
+      <div class="knal"><b>Pok!</b></div>
+      <i class="hint" style="left:89%;top:69%"></i>
+    </section>
+    <section class="pv" style="left:28px;top:698px" aria-label="Vakje 3">
+      <div class="kop"></div>
+      <div class="beeld"><img src="../../beeld/klik/bg3.webp" alt=""><img class="t" src="../../beeld/klik/t3.webp" alt="Torpedo gluurt bang over een rots"><img class="g" src="../../beeld/klik/g3.webp" alt="Gerrit loopt naar de rode knop"></div>
+      <div class="ballon praat3" data-letter>Gerrit! Blijf van die knop af!</div>
+      <i class="hint" style="left:14%;top:82%"></i>
+    </section>
+    <section class="pv" style="left:494px;top:698px" aria-label="Vakje 4">
+      <div class="kop"></div>
+      <div class="beeld"><img src="../../beeld/klik/bg4.webp" alt=""><img class="g" src="../../beeld/klik/g4.webp" alt="Gerrit lacht"><img class="t" src="../../beeld/klik/t4.webp" alt="Torpedo zit versuft op de grond naast de bokshandschoen"><div class="dichtbij"><img src="../../beeld/klik/bg3.webp" alt=""><img src="../../beeld/klik/g3.webp" alt=""></div><i class="rook"></i><i class="flits"></i></div>
+      <div class="knal"><b>Boem!</b></div>
+      <i class="hint" style="left:50%;top:65%"></i>
+    </section>
+  </div>
+</main>
+<div class="onder"><span class="bolletjes" id="bolletjes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="knop" id="door">Tik op het vakje</button><a class="knop licht" id="meer" href="../#buidel" hidden>Meer strips</a></div>
+<p class="sr" role="status" id="verslag"></p>
+<script type="module" src="klik.js"></script>
+</body>
+</html>

@@ -7,14 +7,14 @@ function audio() {
   if (!aan) return null;
   try { ctx ??= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch { return null; }
 }
-function toon(van, naar, duur, { soort = 'sine', vol = .18, na = 0 } = {}) {
+export function toon(van, naar, duur, { soort = 'sine', vol = .18, na = 0 } = {}) {
   const c = audio(); if (!c) return;
   const t = c.currentTime + na, o = c.createOscillator(), g = c.createGain();
   o.type = soort; o.frequency.setValueAtTime(van, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, naar), t + duur);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + duur);
   o.connect(g).connect(c.destination); o.start(t); o.stop(t + duur + .02);
 }
-function ruis(duur, freq, vol = .3) {
+export function ruis(duur, freq, vol = .3) {
   const c = audio(); if (!c) return;
   const b = c.createBuffer(1, c.sampleRate * duur, c.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
@@ -34,3 +34,12 @@ export const geluid = {
   goed: () => [523, 659, 784, 1047].forEach((f, i) => toon(f, f, .2, { soort: 'triangle', vol: .13, na: i * .1 })),
   fout: () => { toon(230, 180, .2, { soort: 'sawtooth', vol: .07 }); toon(180, 110, .36, { soort: 'sawtooth', vol: .07, na: .2 }); },
 };
+
+// Echte geluidsbestanden, voor de klikstrips
+const banden = {};
+export const laadGeluid = (naam, url) => { banden[naam] = fetch(url).then(r => { if (!r.ok) throw Error(url); return r.arrayBuffer(); }).catch(() => null); };
+export async function speel(naam, vol = .8) {
+  const c = audio(); if (!c) return;
+  const b = await (banden[naam] = Promise.resolve(banden[naam]).then(d => d instanceof ArrayBuffer ? c.decodeAudioData(d) : d).catch(() => null)); if (!b) return;
+  const s = c.createBufferSource(), g = c.createGain(); g.gain.value = vol; s.buffer = b; s.connect(g).connect(c.destination); s.start();
+}
