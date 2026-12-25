@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#fff2d6">
 <link rel="icon" href="../beeld/icoon-tjk.png">
 <link rel="preload" as="image" href="../beeld/held.webp?v=3">
-<link rel="stylesheet" href="../stijl.css?v=4">
+<link rel="stylesheet" href="../stijl.css?v=5">
 </head>
 <body>
 <header class="balk"><div>
@@ -112,7 +112,7 @@
 <div class="dlijf"><canvas id="baan" tabindex="0" role="img" aria-label="Racebaan. Druk op spatie om te springen."></canvas><div class="uitslag"><p id="race-tekst" role="status">Tik op het scherm of druk op spatie om te springen. Je mag drie keer botsen.</p><button class="knop rood" id="race-start">Start!</button></div></div></dialog>
 
 <dialog id="d-knop" aria-labelledby="dk"><div class="dkop"><h2 id="dk" data-letter>Blijf van die knop af!</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<div class="dlijf"><div class="knopspel"><div class="vak"><img class="kaal" id="knop-foto" src="../beeld/knop.webp" alt=""><span class="ballon" id="gerrit-zegt">Wat een mooie knop...</span></div><div class="vak bak"><div class="klok" id="klok">20</div><button class="rode" id="rode"><span>NIET DRUKKEN</span></button></div></div><div class="uitslag"><p id="knop-tekst" role="status">Raak de knop twintig tellen niet aan. Gerrit gaat proberen je over te halen.</p><button class="knop rood" id="knop-start">Ik ben er klaar voor</button></div></div></dialog>
+<div class="dlijf"><div class="knopspel"><div class="vak"><img class="kaal" id="knop-foto" src="../beeld/knop.webp" alt=""><span class="ballon" id="gerrit-zegt">Wat een mooie knop...</span></div><div class="vak bak"><div class="klok" id="klok">20</div><button class="rode" id="rode"><span><b>Niet</b> <b>drukken!</b></span></button></div></div><div class="uitslag"><p id="knop-tekst" role="status">Raak de knop twintig tellen niet aan. Gerrit gaat proberen je over te halen.</p><button class="knop rood" id="knop-start">Ik ben er klaar voor</button></div></div></dialog>
 
 <dialog id="d-sfinx" aria-labelledby="ds"><div class="dkop"><h2 id="ds" data-letter>Het raadsel van de sfinx</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="dlijf sfinx"><div class="vak"><img class="kaal" id="sfinx-foto" src="../beeld/sfinx.webp" alt="De sfinx kijkt streng naar Torpedo"></div><div><blockquote data-letter>Welk dier loopt 's morgens op vier benen, 's middags op twee en 's avonds op drie?</blockquote><form id="raadsel"><label for="antwoord">Jouw antwoord</label><div class="rij"><input class="veld" id="antwoord" autocomplete="off" autocapitalize="none" required><button class="knop rood">Zeg het</button></div></form><p class="melding" id="sfinx-tekst" role="status"></p><button class="knop licht" id="hint">Geef een hint</button></div></div></dialog>
