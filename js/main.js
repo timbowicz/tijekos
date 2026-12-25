@@ -89,7 +89,9 @@ function toonStand() {
     $('zak').insertAdjacentHTML('afterbegin', '<div id="open-buidel" class="open-zak"><p class="melding" style="margin:0 auto 14px;font-size:22px">De buidel is open!</p><a class="knop rood" href="../buidel/">Kruip erin</a></div>');
     $('code').hidden = !!s.sleutels?.code;
     if (!s.sleutels?.code) $('code').style.marginTop = '30px';
-  } else if (!open && klaar.length) $('buidel-intro').textContent = klaar.length === 2 ? 'Nog één proef en de buidel gaat open!' : 'Goed bezig! Nog twee proeven te gaan.';
+  }
+  $('stand').querySelectorAll('i').forEach((ster, n) => ster.classList.toggle('aan', n < klaar.length));
+  $('stand-tekst').textContent = klaar.length === 3 ? 'Alle 3 de spelletjes gehaald!' : `${klaar.length} van de 3 spelletjes gehaald${['', ', nog twee!', ', nog eentje!'][klaar.length]}`;
 }
 toonStand();
 const naarBuidel = () => PROEVEN.every(n => lees().proef?.[n]);
@@ -102,7 +104,7 @@ $('code').onsubmit = async e => {
   try {
     const r = await probeer($('woord').value);
     if (r?.code) { bewaar({ sleutels: r }); m.textContent = 'Het klopt! De buidel gaat open.'; geluid.goed(); pok('JAHOE!', innerWidth / 2, innerHeight / 2); setTimeout(() => location.href = '../buidel/', 900); }
-    else { m.textContent = r ? 'Leuk geprobeerd! Dat is een antwoord voor de sfinx.' : 'Grmpf. Dat is het codewoord niet.'; geluid.fout(); }
+    else { m.textContent = r ? 'Leuk geprobeerd! Dat is een antwoord voor de sfinx.' : 'Grmpf. Dat is de codezin niet.'; geluid.fout(); }
   } catch { m.textContent = 'De buidel zit klem. Heb je internet? Probeer het nog eens.'; }
   knop.disabled = false;
 };
@@ -110,7 +112,7 @@ $('code').onsubmit = async e => {
 // Proef 1: de race
 const race = maakRace($('baan'), geluid, (gewonnen) => {
   const s = $('race-start'); s.hidden = false; s.textContent = 'Nog een keer';
-  if (gewonnen) { $('race-tekst').textContent = '"Hè, ben jij er al?" De slak stond er al. "Ik bleef hier staan. Jij liep een rondje!" Proef gehaald!'; gehaald('race'); vier('d-race'); }
+  if (gewonnen) { $('race-tekst').textContent = '"Hè, ben jij er al?" De slak stond er al. "Ik bleef hier staan. Jij liep een rondje!" Spel gehaald!'; gehaald('race'); vier('d-race'); }
   else { $('race-tekst').textContent = 'Dunk! Raket ziet sterretjes. Probeer het nog eens.'; geluid.fout(); s.focus(); }
 });
 $('race-start').onclick = () => { $('race-start').hidden = true; $('race-tekst').textContent = 'Rennen! Tik of druk op spatie om te springen.'; race.start(); $('baan').focus(); };
@@ -127,7 +129,7 @@ $('knop-start').onclick = () => {
     over--; $('klok').textContent = over;
     const l = lokken.find(x => x[0] === over); if (l) { zeg($('gerrit-zegt'), l[1]); geluid.plop(); }
     if (over < 15 && over > 0) $('rode').style.translate = `${(Math.random() * 60 - 30) | 0}px ${(Math.random() * 24 - 12) | 0}px`;
-    if (over <= 0) { stopKnop(); zeg($('gerrit-zegt'), 'Jij bent echt sterk!'); $('knop-tekst').textContent = 'Gelukt! Jij hebt meer geduld dan Gerrit. Proef gehaald!'; $('knop-start').hidden = false; $('knop-start').textContent = 'Nog een keer'; gehaald('knop'); vier('d-knop'); }
+    if (over <= 0) { stopKnop(); zeg($('gerrit-zegt'), 'Jij bent echt sterk!'); $('knop-tekst').textContent = 'Gelukt! Jij hebt meer geduld dan Gerrit. Spel gehaald!'; $('knop-start').hidden = false; $('knop-start').textContent = 'Nog een keer'; gehaald('knop'); vier('d-knop'); }
   }, 1000);
 };
 $('rode').onclick = () => {
@@ -148,7 +150,7 @@ $('raadsel').onsubmit = async e => {
   knop.disabled = true; m.textContent = 'De sfinx denkt na...';
   try {
     const r = await probeer($('antwoord').value);
-    if (r) { bewaar({ sleutels: { ...lees().sleutels, ...r } }); $('sfinx-foto').src = '../beeld/sfinx-goed.webp'; m.textContent = 'Klopt! De sfinx is er stil van. Proef gehaald!'; gehaald('sfinx'); vier('d-sfinx'); }
+    if (r) { bewaar({ sleutels: { ...lees().sleutels, ...r } }); $('sfinx-foto').src = '../beeld/sfinx-goed.webp'; m.textContent = 'Klopt! De sfinx is er stil van. Spel gehaald!'; gehaald('sfinx'); vier('d-sfinx'); }
     else { m.textContent = 'Nee. De sfinx heeft de tijd, denk nog even na.'; geluid.fout(); }
   } catch { m.textContent = 'De sfinx hoort je niet. Heb je internet? Probeer het nog eens.'; }
   knop.disabled = false;

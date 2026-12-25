@@ -28,7 +28,7 @@ async function start(soort) {
   try { lijst = await inhoud(soort, sleutel); }
   catch (e) {
     // Andere sleutel (nieuw codewoord) of geen internet
-    if (e.name === 'OperationError') { bewaar({ sleutels: null, proef: null }); $('lezer').hidden = $('dieper').hidden = true; $('dicht').hidden = false; $('dicht').querySelector('p').textContent = 'De buidel heeft een nieuw slot gekregen. Doe de proeven opnieuw of vraag om het nieuwe codewoord.'; return; }
+    if (e.name === 'OperationError') { bewaar({ sleutels: null, proef: null }); $('lezer').hidden = $('dieper').hidden = true; $('dicht').hidden = false; $('dicht').querySelector('p').textContent = 'De buidel heeft een nieuw slot gekregen. Speel de spelletjes opnieuw of vraag om de nieuwe codezin.'; return; }
     $('pagina').innerHTML = '<div class="laadt"><p role="alert">De buidel zit klem. Heb je internet?</p><button class="knop">Probeer opnieuw</button></div>'; $('pagina').querySelector('button').onclick = () => start(soort); return;
   }
   toon(0);
@@ -44,7 +44,7 @@ $('code').onsubmit = async e => {
   e.preventDefault(); const m = $('code-melding'), k = $('code').querySelector('button'); k.disabled = true; m.textContent = 'Even voelen in de buidel...';
   try {
     const r = await probeer($('woord').value);
-    if (r?.code) { bewaar({ sleutels: r }); geluid.goed(); start('code'); scrollTo({ top: 0 }); } else { m.textContent = 'Grmpf. Dat is het codewoord niet.'; geluid.fout(); }
+    if (r?.code) { bewaar({ sleutels: r }); geluid.goed(); start('code'); scrollTo({ top: 0 }); } else { m.textContent = 'Grmpf. Dat is de codezin niet.'; geluid.fout(); }
   } catch { m.textContent = 'De buidel zit klem. Heb je internet? Probeer het nog eens.'; }
   k.disabled = false;
 };

@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#fff2d6">
 <link rel="icon" href="../beeld/icoon-tjk.png">
 <link rel="preload" as="image" href="../beeld/held.webp?v=3">
-<link rel="stylesheet" href="../stijl.css?v=5">
+<link rel="stylesheet" href="../stijl.css?v=6">
 </head>
 <body>
 <header class="balk"><div>
@@ -82,14 +82,15 @@
 
 <section class="band bruin buidel" id="buidel" aria-labelledby="t5"><div class="blad">
   <h2 class="klap" id="t5">De geheime buidel</h2>
-  <p class="intro" id="buidel-intro">In Torpedo's buidel zitten strips verstopt. Doe de drie proeven, of vraag Tijn of Jens om het codewoord.</p>
+  <p class="intro" id="buidel-intro">In Torpedo's buidel zitten geheime strips. Speel alle 3 de spelletjes uit, dan gaat de buidel open.</p>
+  <p class="stand" id="stand" role="status"><span aria-hidden="true"><i></i><i></i><i></i></span><b id="stand-tekst">0 van de 3 spelletjes gehaald</b></p>
   <div class="proeven">
     <article class="vak proef" data-proef="race"><div class="foto"><img src="../beeld/race-finish.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Sneller dan een slak?</h3><p>Help Raket naar de finish. Spring over alles wat in de weg zit.</p><button class="knop">Start de race</button></div></article>
     <article class="vak proef" data-proef="knop"><div class="foto"><img src="../beeld/knop.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Blijf van die knop af!</h3><p>Het is een grote rode knop. Je mag er twintig tellen niet op drukken.</p><button class="knop">Dat kan ik wel</button></div></article>
     <article class="vak proef" data-proef="sfinx"><div class="foto"><img src="../beeld/sfinx.webp" alt="" loading="lazy" width="618" height="618"></div><div class="in"><h3 data-letter>Het raadsel van de sfinx</h3><p>Ze stelt al duizenden jaren dezelfde vraag. Weet jij het?</p><button class="knop">Naar de sfinx</button></div></article>
   </div>
   <div class="zak" id="zak">
-    <form id="code"><div><label for="woord">Heb je een codewoord?</label></div><input class="veld" id="woord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="knop rood">Maak open</button></form>
+    <form id="code"><div><label for="woord">Of weet je de geheime codezin?</label><p>Dan gaat de buidel meteen open, met heel nummer 1 erbij. Vraag Tijn of Jens om de codezin.</p></div><input class="veld" id="woord" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="knop rood">Maak open</button></form>
     <p class="melding" id="code-melding" role="status"></p>
   </div>
 </div></section>
@@ -116,6 +117,6 @@
 
 <dialog id="d-sfinx" aria-labelledby="ds"><div class="dkop"><h2 id="ds" data-letter>Het raadsel van de sfinx</h2><button class="oor" data-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="dlijf sfinx"><div class="vak"><img class="kaal" id="sfinx-foto" src="../beeld/sfinx.webp" alt="De sfinx kijkt streng naar Torpedo"></div><div><blockquote data-letter>Welk dier loopt 's morgens op vier benen, 's middags op twee en 's avonds op drie?</blockquote><form id="raadsel"><label for="antwoord">Jouw antwoord</label><div class="rij"><input class="veld" id="antwoord" autocomplete="off" autocapitalize="none" required><button class="knop rood">Zeg het</button></div></form><p class="melding" id="sfinx-tekst" role="status"></p><button class="knop licht" id="hint">Geef een hint</button></div></div></dialog>
-<script type="module" src="../js/main.js?v=4"></script>
+<script type="module" src="../js/main.js?v=5"></script>
 </body>
 </html>
